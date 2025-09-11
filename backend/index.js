@@ -33,7 +33,7 @@ app.post('/shorten',express.text(),async(req,res)=>{
             let domain = urlOBJ.origin
             let shortid = Math.random().toString(36).substring(2,7)
 
-            let shortURL = `${domain}/${shortid}`;
+            let shortURL = `http://localhost:3000/${shortid}`;
 
             await urlSchema.create({
                 originalURL:req.body,
@@ -49,6 +49,19 @@ app.post('/shorten',express.text(),async(req,res)=>{
     // res.send(req.body)
 
 })
+
+
+app.get('/:shortid',(req,res)=>{
+ 
+
+   let {shortid} = req.params;
+   res.send(shortid)
+
+})
+
+
+
+
 
 
 app.listen(process.env.PORT_NUMBER,()=>{

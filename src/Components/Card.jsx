@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import styles from './Card.module.css'
 import axios from 'axios';
 
@@ -6,6 +6,7 @@ function Card() {
 
   const [URL,setURL] = useState("");
   const [shortenedURL,setShortenedURL] = useState("");
+  let id = 10000;
 
   const handleURLChange = (e) => {
     
@@ -26,6 +27,20 @@ function Card() {
 
 
   }
+
+  const getData = async ()=>{
+    let res = await axios.get(`http://localhost:3000/${id}`)
+
+    console.log(res)
+  }
+
+  useEffect(()=>{
+
+
+    getData()
+
+
+  },[])
 
 
   return (
