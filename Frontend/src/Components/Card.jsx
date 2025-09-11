@@ -6,7 +6,7 @@ function Card() {
 
   const [URL,setURL] = useState("");
   const [shortenedURL,setShortenedURL] = useState("");
-  let id = 10000;
+
 
   const handleURLChange = (e) => {
     
@@ -17,7 +17,7 @@ function Card() {
     e.preventDefault();
     
 
-    const res = await axios.post('http://localhost:3000/shorten',URL,{
+    const res = await axios.post('https://shadavs-url.onrender.com/shorten',URL,{
       headers:{
         'Content-Type':'text/plain'
       }
