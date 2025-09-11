@@ -23,7 +23,7 @@ app.post('/shorten',express.text(),async(req,res)=>{
 
         if(checkURL){
 
-            return res.send('Already Shortened URL exists: '+checkURL.shortURL)
+            return res.send('Already Shortened URL exists: ' + checkURL.shortURL)
 
 
         }else{
@@ -51,11 +51,25 @@ app.post('/shorten',express.text(),async(req,res)=>{
 })
 
 
-app.get('/:shortid',(req,res)=>{
+app.get('/:shortid',async (req,res)=>{
  
 
    let {shortid} = req.params;
-   res.send(shortid)
+
+   console.log(shortid)
+
+   let urlData =await urlSchema.findOne({shortURL:`http://localhost:3000/${shortid}`})
+
+   console.log(urlData)
+
+   if(!urlData){
+    return res.status(404).send('URL not Found');
+   }
+
+   res.redirect(urlData.originalURL)
+
+
+ 
 
 })
 

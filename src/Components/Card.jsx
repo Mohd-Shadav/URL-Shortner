@@ -28,23 +28,10 @@ function Card() {
 
   }
 
-  const getData = async ()=>{
-    let res = await axios.get(`http://localhost:3000/${id}`)
-
-    console.log(res)
-  }
-
-  useEffect(()=>{
-
-
-    getData()
-
-
-  },[])
 
 
   return (
-    <div className={`${styles['card-main-div']} w-[500px] h-56 bg-white rounded-lg shadow-md p-4 backdrop-blur-md bg-white/20 border border-white/30 rounded-xl  shadow-lg`}>
+    <div className={`${styles['card-main-div']} w-[500px]  bg-white rounded-lg shadow-md p-4 backdrop-blur-md bg-white/20 border border-white/30 rounded-xl  shadow-lg`}>
       
       <h1 className='text-center text-white drop-shadow-lg font-extrabold text-3xl'>URL Shortner</h1>
 
@@ -64,9 +51,9 @@ function Card() {
 
             {shortenedURL.length>0 && 
             
-           <a href={URL} target='_blank'>
+          
              <h4 className='text-center text-rose-600 text-xl cursor-pointer mt-3'>{shortenedURL}</h4>
-           </a>
+           
 
             }
        </div>
