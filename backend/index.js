@@ -24,7 +24,7 @@ mongoose.connect(process.env.MONGO_URL, {
 
 
 app.get('/',(req,res)=>{
-    res.send("Welcome to URL Shortner")
+    res.redirect('https://shadavs-url-shortner.netlify.app/')
 })
 
 app.post('/shorten',express.text(),async(req,res)=>{
@@ -46,7 +46,7 @@ app.post('/shorten',express.text(),async(req,res)=>{
             
             let shortid = Math.random().toString(36).substring(2,7)
 
-            let shortURL = `https://shadavs-url.onrender.com/${shortid}`;
+            let shortURL = `${process.env.BASE_URL}/${shortid}`;
 
             await urlSchema.create({
                 originalURL:req.body,
@@ -71,7 +71,7 @@ app.get('/:shortid',async (req,res)=>{
 
    console.log(shortid)
 
-   let urlData =await urlSchema.findOne({shortURL:`https://shadavs-url.onrender.com/${shortid}`})
+   let urlData =await urlSchema.findOne({shortURL:`${process.env.BASE_URL}/${shortid}`})
 
    console.log(urlData)
 
