@@ -7,7 +7,11 @@ const mongoose = require('mongoose');
 
 
 
-app.use(cors());
+app.use(cors({
+
+origin: "https://shadavs-url-shortner.netlify.app/"
+}
+));
 // ✅ Connect to MongoDB Atlas
 mongoose.connect(process.env.MONGO_URL, {
     useNewUrlParser: true,
