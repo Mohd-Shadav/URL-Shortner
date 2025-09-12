@@ -3,10 +3,19 @@ const app = express();
 require('dotenv').config();
 const cors = require('cors');
 const urlSchema = require('./models/urls');
+const mongoose = require('mongoose');
 
 
 
 app.use(cors());
+// ✅ Connect to MongoDB Atlas
+mongoose.connect(process.env.MONGO_URL, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+})
+.then(() => console.log("✅ Connected to MongoDB Atlas"))
+.catch(err => console.error("❌ MongoDB connection error:", err));
+
 
 
 
@@ -28,12 +37,12 @@ app.post('/shorten',express.text(),async(req,res)=>{
 
         }else{
 
-            let urlOBJ = new URL(req.body)
+            
 
-            let domain = urlOBJ.origin
+            
             let shortid = Math.random().toString(36).substring(2,7)
 
-            let shortURL = `http://localhost:3000/${shortid}`;
+            let shortURL = `https://shadavs-url.onrender.com/${shortid}`;
 
             await urlSchema.create({
                 originalURL:req.body,
@@ -46,7 +55,7 @@ app.post('/shorten',express.text(),async(req,res)=>{
 
         }
     }
-    // res.send(req.body)
+   
 
 })
 
@@ -58,7 +67,7 @@ app.get('/:shortid',async (req,res)=>{
 
    console.log(shortid)
 
-   let urlData =await urlSchema.findOne({shortURL:`http://localhost:3000/${shortid}`})
+   let urlData =await urlSchema.findOne({shortURL:`https://shadavs-url.onrender.com/${shortid}`})
 
    console.log(urlData)
 
@@ -76,8 +85,8 @@ app.get('/:shortid',async (req,res)=>{
 
 
 
+const PORT = process.env.PORT_NUMBER || 3000;
 
-
-app.listen(process.env.PORT_NUMBER,()=>{
-    console.log(`Server started on port ${process.env.PORT_NUMBER}`);
+app.listen(PORT,()=>{
+    console.log(`Server started on port ${PORT}`);
 })
