@@ -24,7 +24,7 @@ mongoose.connect(process.env.MONGO_URL, {
 
 
 app.get('/',(req,res)=>{
-    res.redirect('https://shadavs-url-shortner.netlify.app/')
+   return res.redirect('https://shadavs-url-shortner.netlify.app/')
 })
 
 app.post('/shorten',express.text(),async(req,res)=>{
