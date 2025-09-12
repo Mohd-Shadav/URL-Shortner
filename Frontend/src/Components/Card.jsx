@@ -17,7 +17,7 @@ function Card() {
     e.preventDefault();
     
 
-    const res = await axios.post('https://shadavs-url.onrender.com/shorten',URL,{
+    const res = await axios.post('https://shadavs-url-xxi5.onrender.com/shorten',URL,{
       headers:{
         'Content-Type':'text/plain'
       }
