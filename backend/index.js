@@ -4,12 +4,13 @@ require('dotenv').config();
 const cors = require('cors');
 const urlSchema = require('./models/urls');
 const mongoose = require('mongoose');
-
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
 
 
 app.use(cors({
 
-origin: "https://shadavs-url-shortner.netlify.app/"
+origin: ["https://shadavs-url-shortner.netlify.app","http://localhost:5173"]
 }
 ));
 // ✅ Connect to MongoDB Atlas
@@ -27,12 +28,15 @@ app.get('/',(req,res)=>{
    return res.redirect('https://shadavs-url-shortner.netlify.app/')
 })
 
-app.post('/shorten',express.text(),async(req,res)=>{
+app.post('/shorten',async(req,res)=>{
 
-    console.log('hello',req.body)
+    console.log(":hhhh")
 
-    if(req.body.length>0){
-        let checkURL = await urlSchema.findOne({originalURL:req.body})
+    console.log('hello',req.body.url)
+
+    if(req.body.url && req.body.url.length > 0){
+        let checkURL = await urlSchema.findOne({originalURL:req.body.url})
+        
 
         if(checkURL){
 
@@ -41,18 +45,23 @@ app.post('/shorten',express.text(),async(req,res)=>{
 
         }else{
 
+          
             
 
             
             let shortid = Math.random().toString(36).substring(2,7)
 
+            console.log(shortid)
+
             let shortURL = `${process.env.BASE_URL}/${shortid}`;
 
-            await urlSchema.create({
-                originalURL:req.body,
+            let r = await urlSchema.create({
+                originalURL:req.body.url,
                 shortURL:shortURL
             })
 
+
+           
             res.send(shortURL)
 
 
