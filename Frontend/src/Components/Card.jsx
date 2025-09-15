@@ -23,6 +23,8 @@ function Card() {
       }
     })
 
+
+    console.log(res)
     setShortenedURL(res.data)
 
 

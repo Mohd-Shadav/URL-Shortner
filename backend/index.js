@@ -30,9 +30,7 @@ app.get('/',(req,res)=>{
 
 app.post('/shorten',async(req,res)=>{
 
-    console.log(":hhhh")
-
-    console.log('hello',req.body.url)
+   
 
     if(req.body.url && req.body.url.length > 0){
         let checkURL = await urlSchema.findOne({originalURL:req.body.url})
@@ -51,11 +49,13 @@ app.post('/shorten',async(req,res)=>{
             
             let shortid = Math.random().toString(36).substring(2,7)
 
-            console.log(shortid)
+          
 
             let shortURL = `${process.env.BASE_URL}/${shortid}`;
 
-            let r = await urlSchema.create({
+            console.log(process.env.BASE_URL)
+
+        await urlSchema.create({
                 originalURL:req.body.url,
                 shortURL:shortURL
             })
